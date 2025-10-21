@@ -1,0 +1,22 @@
+services:
+  sql-server:
+    build:
+      context: .
+      args:
+        - SA_PASSWORD=${SQL_SA_PASSWORD}
+        - EXTERNAL_PORT=${SQL_EXTERNAL_PORT}
+    container_name: adventureworks-sql
+    ports:
+      - "${SQL_EXTERNAL_PORT}:1433"  # Map external port 11433 to internal port 1433
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=${SQL_SA_PASSWORD}
+      - MSSQL_PID=Developer
+    # volumes:
+      # Optional: persist data outside container (uncomment if you want data persistence)
+      # - sql-data:/var/opt/mssql
+    restart: unless-stopped
+
+# Uncomment if you want to persist data outside the container
+# volumes:
+#   sql-data:
