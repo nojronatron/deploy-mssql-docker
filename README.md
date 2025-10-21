@@ -165,6 +165,65 @@ docker rmi adventureworks-sql 2>/dev/null || true
 docker-compose up -d --build
 ```
 
+## Down and remove container
+
+### Using Docker Compose (Recommended)
+
+```bash
+# Stop and remove containers, networks, and volumes created by docker-compose
+docker-compose down
+
+# Also remove the built image to free up disk space
+docker-compose down --rmi all
+
+# Remove everything including volumes (if any were created)
+docker-compose down --rmi all --volumes --remove-orphans
+```
+
+### Using Docker directly
+
+```bash
+# Stop the container
+docker stop adventureworks-sql
+
+# Remove the container
+docker rm adventureworks-sql
+
+# Remove the image to free up disk space
+docker rmi adventureworks-sql
+
+# Optional: Clean up unused Docker resources
+docker system prune -f
+
+# Optional: Remove all unused images, containers, and networks
+docker system prune -a -f
+```
+
+### Complete cleanup (all Docker resources)
+
+```bash
+# Warning: This will remove ALL unused Docker resources system-wide
+# Stop all running containers
+docker stop $(docker ps -q)
+
+# Remove all containers
+docker container prune -f
+
+# Remove all images
+docker image prune -a -f
+
+# Remove all volumes
+docker volume prune -f
+
+# Remove all networks
+docker network prune -f
+
+# Or use the nuclear option (removes everything unused)
+docker system prune -a --volumes -f
+```
+
+
+
 ## Notes
 
 - The container automatically restores the AdventureWorks database on first startup.
